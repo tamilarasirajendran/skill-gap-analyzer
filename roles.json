@@ -1,0 +1,29 @@
+{
+  "Data Analyst": {
+    "core_skills": ["Python", "SQL", "Excel", "PowerBI"],
+    "advanced_skills": ["Pandas", "Statistics", "ETL"],
+    "questions": {
+      "Python": ["Have you used Pandas dataframes?", "Can you write list comprehensions?"],
+      "SQL": ["Do you know all JOIN operations?", "Have you used GROUP BY + HAVING?", "Tried window functions?"],
+      "Excel": ["Created pivot tables?", "Used VLOOKUP/XLOOKUP?"],
+      "PowerBI": ["Built dashboards?", "Written DAX formulas?"]
+    }
+  },
+  "ML Engineer": {
+    "core_skills": ["Python", "Scikit-learn", "TensorFlow", "Deployment"],
+    "advanced_skills": ["Feature Engineering", "Hyperparameter Tuning", "MLOps"],
+    "questions": {
+      "Python": ["Comfortable with NumPy operations?", "Built ML pipelines?"],
+      "Scikit-learn": ["How do you do train-test split?", "Used cross-validation?"],
+      "Deployment": ["Deployed models with Flask/FastAPI?", "Containerized with Docker?"]
+    }
+  },
+  "Backend Developer": {
+    "core_skills": ["Python", "FastAPI", "SQL", "Docker"],
+    "advanced_skills": ["Redis", "Celery", "Microservices"],
+    "questions": {
+      "Python": ["Written REST APIs?", "Used async/await?"],
+      "FastAPI": ["Created API endpoints?", "Added authentication?"]
+    }
+  }
+}
