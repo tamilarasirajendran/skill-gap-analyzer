@@ -1,5 +1,5 @@
 def get_recommendations(skill: str, score: int) -> list:
-    """Generate personalized learning recommendations"""
+    """Generate personalized learning recommendations - SAFE VERSION"""
     recommendations = {
         "Python": {
             0: ["freeCodeCamp Python course", "Python.org tutorial", "100 Days of Code challenge"],
@@ -27,17 +27,27 @@ def get_recommendations(skill: str, score: int) -> list:
         }
     }
     
-    skill_recos = recommendations.get(skill, [["Practice hands-on projects"]])
-    score_key = min(score // 3, len(skill_recos) - 1)
-    return skill_recos[score_key]
+    # SAFE ACCESS - FIXED!
+    skill_recos = recommendations.get(skill, {0: ["Practice hands-on projects"]})
+    
+    # Map score to nearest available key (0, 3, 6, 9)
+    score_key = min([0, 3, 6, 9], key=lambda x: abs(x-score))
+    
+    # SAFE dictionary access with .get()
+    return skill_recos.get(score_key, ["Practice hands-on projects"])
 
 def generate_roadmap(gaps: dict) -> str:
-    """Generate 30-day learning roadmap"""
+    """Generate 30-day learning roadmap - FIXED SAFE VERSION"""
+    if not gaps:
+        return "🗺️ **No priority gaps! You're ready for interviews!** 🎉"
+    
     roadmap = "🗺️ **30-DAY LEARNING ROADMAP**\n\n"
+    gap_list = list(gaps.keys())[:4]  # Take top 4 gaps
+    
     weeks = [
-        f"**Week 1:** {list(gaps.keys())[0]} - Complete tutorials + basic exercises",
-        f"**Week 2:** {list(gaps.keys())[1] if len(gaps) > 1 else 'Review Week 1'} - Build first project", 
+        f"**Week 1:** {gap_list[0] if gap_list else 'Review all skills'} - Complete tutorials + basic exercises",
+        f"**Week 2:** {gap_list[1] if len(gap_list) > 1 else 'Review Week 1'} - Build first project", 
         "**Week 3:** Integration - Combine skills in real project",
         "**Week 4:** Portfolio - Deploy project + document learnings"
     ]
-    return roadmap + "\n".join(weeks[:min(4, len(weeks))])
+    return roadmap + "\n".join(weeks)
